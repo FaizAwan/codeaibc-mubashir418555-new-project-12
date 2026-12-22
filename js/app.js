@@ -1,4 +1,4 @@
-// Shared helpers: currency, storage, cart state, toasts, header behaviour.
+// Shared helpers: currency, storage, cart state, toasts, header behaviour, preloader.
 const store = {
   get(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -109,5 +109,19 @@ if (nlForm) {
     nlForm.reset();
   });
 }
+
+// Preloader: fade out once the page has loaded (with a safety timeout so it
+// can never get stuck if an image or CDN is slow).
+document.body.classList.add("loading");
+let preloaderDone = false;
+function hidePreloader() {
+  if (preloaderDone) return;
+  preloaderDone = true;
+  const pre = document.getElementById("preloader");
+  if (pre) pre.classList.add("done");
+  document.body.classList.remove("loading");
+}
+window.addEventListener("load", () => setTimeout(hidePreloader, 350));
+setTimeout(hidePreloader, 3000); // safety net
 
 updateCartCount();
