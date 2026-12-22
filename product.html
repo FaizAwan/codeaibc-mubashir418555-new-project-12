@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Pith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <a class="brand" href="index.html">Pith<span class="brand-dot"></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html?cat=sofas">Sofas</a>
+      <a href="products.html?cat=tables">Tables</a>
+      <a href="products.html?cat=chairs">Chairs</a>
+      <a href="products.html?cat=storage">Storage</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="container">
+    <nav class="breadcrumbs" style="padding-top: var(--space-3);" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / <a href="products.html">Shop</a> / <span id="crumbCat"></span>
+    </nav>
+    <article class="pdp" id="pdp">
+      <div class="pdp-gallery">
+        <div class="pdp-img"><img id="pdpMain" src="" alt="" width="900" height="720"></div>
+        <div class="pdp-thumbs" id="pdpThumbs"></div>
+      </div>
+      <div class="pdp-info">
+        <p class="product-cat" id="pdpCat"></p>
+        <h1 id="pdpName"></h1>
+        <p class="pdp-price" id="pdpPrice"></p>
+        <p class="pdp-desc" id="pdpDesc"></p>
+        <div class="qty-row">
+          <div class="qty">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <output id="qtyOut" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-primary" id="pdpAdd">Add to cart</button>
+        </div>
+        <dl class="pdp-specs" id="pdpSpecs"></dl>
+        <p class="pdp-ship">Free delivery and assembly. 30-day home trial — return it for any reason.</p>
+      </div>
+    </article>
+
+    <section class="section">
+      <div class="section-head"><h2>You might also like</h2></div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border-top: none; margin-top: 0;">
+    <p>© 2025 Pith Furniture. Demo store — no real orders are placed.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

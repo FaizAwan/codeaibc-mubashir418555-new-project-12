@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your cart — Pith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <a class="brand" href="index.html">Pith<span class="brand-dot"></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html?cat=sofas">Sofas</a>
+      <a href="products.html?cat=tables">Tables</a>
+      <a href="products.html?cat=chairs">Chairs</a>
+      <a href="products.html?cat=storage">Storage</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Cart</nav>
+      <h1>Your cart</h1>
+    </div>
+  </section>
+
+  <section class="container cart-layout" id="cartLayout">
+    <div id="cartItems" aria-live="polite"></div>
+    <aside class="summary-card" id="summaryCard">
+      <h2>Order summary</h2>
+      <div class="cart-lines">
+        <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal"></span></div>
+        <div class="summary-row"><span>Delivery</span><span id="sumShipping"></span></div>
+        <div class="summary-row" id="discountRow" hidden><span>Discount (PITH10)</span><span id="sumDiscount"></span></div>
+        <div class="summary-row total"><span>Total</span><span id="sumTotal"></span></div>
+      </div>
+      <div class="promo-row">
+        <label class="visually-hidden" for="promoInput">Promo code</label>
+        <input id="promoInput" type="text" placeholder="Promo code (try PITH10)">
+        <button class="btn btn-ghost" id="promoApply" type="button">Apply</button>
+      </div>
+      <a class="btn btn-primary btn-block" id="checkoutBtn" href="checkout.html">Proceed to checkout</a>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border-top: none; margin-top: 0;">
+    <p>© 2025 Pith Furniture. Demo store — no real orders are placed.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
